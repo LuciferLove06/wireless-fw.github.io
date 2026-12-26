@@ -1,0 +1,37 @@
+---
+import { render, SAMPLE } from '../lib/adv';
+interface Props { editable?: boolean }
+const { editable = false } = Astro.props;
+---
+<div class="pkt not-content" data-sample={SAMPLE}>
+  {editable && (
+    <div class="pkt-input">
+      <label for="adv">廣播資料（十六進位）</label>
+      <textarea id="adv" rows="3" spellcheck="false" autocomplete="off">{SAMPLE}</textarea>
+      <button type="button" class="pkt-reset">還原範例</button>
+    </div>
+  )}
+  <div class="pkt-out" aria-live={editable ? 'polite' : undefined} set:html={render(SAMPLE)} />
+</div>
+<script>
+  import { render } from '../lib/adv';
+  document.querySelectorAll<HTMLElement>('.pkt').forEach((root) => {
+    const out = root.querySelector<HTMLElement>('.pkt-out')!;
+    const input = root.querySelector('textarea');
+    const pick = (i: string | null) => {
+      root.querySelectorAll<HTMLElement>('[data-i]').forEach((el) => {
+        const on = el.dataset.i === i;
+        el.classList.toggle('on', on);
+        if (el.matches('button')) el.setAttribute('aria-pressed', String(on));
+      });
+      out.classList.toggle('picked', i !== null);
+    };
+    out.addEventListener('click', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-i]');
+      if (el) pick(el.classList.contains('on') ? null : el.dataset.i!);
+    });
+    const draw = () => { out.innerHTML = render(input!.value); pick(null); };
+    input?.addEventListener('input', draw);
+    root.querySelector('.pkt-reset')?.addEventListener('click', () => { input!.value = root.dataset.sample!; draw(); });
+  });
+</script>

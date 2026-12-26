@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+// 草稿（draft: true）不會出現在正式網站；拿掉後，首頁會自動列出。
+const posts = (await getCollection('docs', (e) => e.id.startsWith('debug/') && !e.data.draft));
+---
+<div class="home not-content">
+  {posts.length > 0 && (
+    <section>
+      <h2>除錯實錄</h2>
+      <ul>{posts.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a><p>{p.data.description}</p></li>)}</ul>
+    </section>
+  )}
+  <section>
+    <h2>正在做的專案</h2>
+    <ul><li>
+      <a href="/projects/can-gateway/">車用 CAN 診斷閘道器</a>
+      <p>用 STM32F407 和一塊 Linux 板，做出 UDS 診斷、簽章 OTA 更新和入侵偵測。目前進行到 OTA。</p>
+    </li></ul>
+  </section>
+  <section>
+    <h2>接下來會寫</h2>
+    <ul class="plain">
+      <li>用 nRF52840-DK 抓第一個 BLE 封包，逐 byte 解析</li>
+      <li>廣播間隔怎麼影響裝置被發現的速度</li>
+      <li>連線參數怎麼選：延遲、耗電和吞吐量的取捨</li>
+      <li>同一個 GATT 服務，在 Nordic 和 TI 上各做一次</li>
+    </ul>
+  </section>
+</div>

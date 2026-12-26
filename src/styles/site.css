@@ -1,0 +1,88 @@
+:root {
+  --sl-font: 'IBM Plex Sans Variable', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC';
+  --sl-font-mono: 'IBM Plex Mono';
+  --sl-text-h2: 1.6rem;
+  --sl-text-h3: 1.25rem;
+  /* 深色 */
+  --sl-color-black: #12263a;
+  --sl-color-gray-6: #193149;
+  --sl-color-gray-5: #2b4762;
+  --sl-color-accent-low: #1d4460;
+  --sl-color-accent: #2f86b5;
+  --sl-color-accent-high: #a9d9f2;
+  --k-flags: #7a5a12; --k-name: #1c6459; --k-uuid: #54488f; --k-maker: #8a4038; --k-other: #3d566d; --k-bad: #a3233b;
+}
+:root[data-theme='light'] {
+  --sl-color-white: #17324d;
+  --sl-color-gray-1: #1d3850;
+  --sl-color-gray-2: #2b4459;
+  --sl-color-gray-3: #526a7e;
+  --sl-color-gray-5: #c3d0da;
+  --sl-color-gray-6: #e8eff3;
+  --sl-color-gray-7: #f3f7f9;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #d5eaf5;
+  --sl-color-accent: #17699a;
+  --sl-color-accent-high: #124f75;
+  --k-flags: #f9dd9b; --k-name: #b5e4da; --k-uuid: #d6cff5; --k-maker: #f8c5be; --k-other: #d3dfe8; --k-bad: #ff9aa9;
+}
+
+/* 封包檢視 */
+.pkt { --edge: var(--sl-color-white); }
+.pkt-strip { display: flex; flex-wrap: wrap; gap: 6px 3px; }
+.pkt-seg {
+  display: inline-flex; flex-wrap: wrap; padding: 0.45rem 0.3rem; border: 0; border-radius: 2px;
+  background: var(--c); color: var(--sl-color-white); cursor: pointer;
+  font: 600 1.05rem/1.4 var(--__sl-font-mono); text-align: start;
+}
+.pkt-seg span { padding: 0 0.28rem; }
+.pkt-seg.on { box-shadow: inset 0 0 0 2px var(--edge); }
+.pkt :focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+[data-kind='flags'] { --c: var(--k-flags); } [data-kind='name'] { --c: var(--k-name); }
+[data-kind='uuid'] { --c: var(--k-uuid); } [data-kind='maker'] { --c: var(--k-maker); }
+[data-kind='other'] { --c: var(--k-other); } [data-kind='bad'] { --c: var(--k-bad); }
+.pkt-msg { margin: 0.75rem 0; font-size: 0.9rem; color: var(--sl-color-gray-3); }
+.pkt-rows { margin: 0; }
+.pkt-row {
+  display: grid; grid-template-columns: 13rem 1fr; gap: 0 1.25rem; padding: 0.6rem 0.75rem;
+  border-inline-start: 6px solid var(--c); margin-top: 3px; cursor: pointer;
+}
+.pkt-row dt { font-weight: 600; color: var(--sl-color-white); }
+.pkt-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.pkt-row strong { font-weight: 500; color: var(--sl-color-white); }
+.pkt-row span { display: none; font-size: 0.9rem; color: var(--sl-color-gray-2); }
+.pkt-row.on { background: var(--sl-color-gray-6); }
+.pkt-row.on span { display: block; margin-top: 0.2rem; }
+.pkt-input { margin-bottom: 1.25rem; }
+.pkt-input label { display: block; font-weight: 600; margin-bottom: 0.4rem; color: var(--sl-color-white); }
+.pkt-input textarea {
+  width: 100%; padding: 0.7rem; resize: vertical; border: 1px solid var(--sl-color-gray-3); border-radius: 2px;
+  background: var(--sl-color-bg); color: var(--sl-color-white); font: 1rem/1.6 var(--__sl-font-mono);
+}
+.pkt-reset {
+  margin-top: 0.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--sl-color-gray-3); border-radius: 2px;
+  background: none; color: var(--sl-color-white); font: inherit; font-size: 0.9rem; cursor: pointer;
+}
+
+/* 首頁 */
+.home-hero, .home { max-width: 58rem; margin-inline: auto; width: 100%; }
+.home-hero { padding: clamp(2rem, 7vw, 5rem) 0 1rem; }
+.home-hero h1 { font-size: clamp(2.3rem, 7vw, 4.25rem); line-height: 1.15; font-weight: 700; color: var(--sl-color-white); text-wrap: balance; }
+.home-hero > p { max-width: 38em; margin: 1.25rem 0 2.25rem; font-size: 1.1rem; color: var(--sl-color-gray-2); }
+.home-hero > .home-cap { margin: 1rem 0 0; font-size: 0.95rem; }
+.home section { display: grid; grid-template-columns: 13rem 1fr; gap: 0.75rem 1.25rem; padding: 1.75rem 0; border-top: 1px solid var(--sl-color-gray-5); }
+.home h2 { margin: 0; font-size: 1.15rem; line-height: 1.6; color: var(--sl-color-white); }
+.home ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.home ul.plain { gap: 0.4rem; }
+.home li a { font-size: 1.15rem; font-weight: 600; color: var(--sl-color-text-accent); }
+.home li p { margin: 0.25rem 0 0; color: var(--sl-color-gray-2); }
+@media (max-width: 42rem) {
+  .home section, .pkt-row { grid-template-columns: 1fr; }
+  .pkt-seg { font-size: 0.95rem; }
+}
+.home-hero a { color: var(--sl-color-text-accent); }
+.home section { grid-template-columns: calc(13rem + 6px + 0.75rem) 1fr; }
+@media (max-width: 42rem) { .home section { grid-template-columns: 1fr; } }
+
+/* 標題文字和 LOGO 同色 */
+.site-title { color: var(--sl-color-white); }

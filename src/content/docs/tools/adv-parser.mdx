@@ -1,0 +1,27 @@
+---
+title: BLE 廣播封包解析器
+description: 貼上 BLE 廣播資料，逐段看懂每個 AD structure，並檢查長度和 31 bytes 上限。
+---
+import Packet from '../../../components/Packet.astro';
+
+貼上廣播資料，下面會依欄位拆開。點任一段可以看說明。所有解析都在你的瀏覽器裡完成，資料不會上傳。
+
+<Packet editable />
+
+## 資料從哪裡來
+
+用手機的 nRF Connect 掃描裝置，展開後按 **RAW**，就能複製廣播資料。開頭的 `0x`、空白、冒號和逗號都可以保留。
+
+請只貼 AdvData，不要包含前導碼、Access Address、裝置位址和 CRC。
+
+## 廣播資料的格式
+
+廣播資料由好幾段 AD structure 接在一起，每一段都是同樣的結構：
+
+| 欄位 | 大小 | 說明 |
+|---|---|---|
+| 長度 | 1 byte | 類型加內容的 byte 數，**不包含長度欄位自己** |
+| 類型 | 1 byte | 例如 `0x01` 是 Flags，`0x09` 是完整名稱 |
+| 內容 | 長度 − 1 bytes | 依類型解讀，多 byte 的數值是 little-endian |
+
+以 `02 01 06` 為例：長度是 2，類型是 `0x01`（Flags），內容是 `0x06`。
